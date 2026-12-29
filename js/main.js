@@ -936,16 +936,16 @@ document.addEventListener('DOMContentLoaded', function () {
   // rápidas del menú principal.
   function anchorServicioPorNombre(nombre) {
     var mapa = {
-      'Sitio Web': 'servicios.html#sitio-web',
-      'Logo': 'servicios.html#logo',
-      'Catálogo (hasta 10 productos)': 'servicios.html#catalogo',
-      'Carrito WhatsApp Ampliado (hasta 20 productos)': 'servicios.html#carrito-whatsapp',
-      'Carrito WhatsApp Básico (hasta 10 productos)': 'servicios.html#carrito-whatsapp',
-      'Tienda PayPal': 'servicios.html#tienda-paypal',
-      'Reservas y calendario': 'servicios.html#reservas',
-      'Blog (3 artículos iniciales)': 'servicios.html#blog'
+      'Sitio Web': '/servicios#sitio-web',
+      'Logo': '/servicios#logo',
+      'Catálogo (hasta 10 productos)': '/servicios#catalogo',
+      'Carrito WhatsApp Ampliado (hasta 20 productos)': '/servicios#carrito-whatsapp',
+      'Carrito WhatsApp Básico (hasta 10 productos)': '/servicios#carrito-whatsapp',
+      'Tienda PayPal': '/servicios#tienda-paypal',
+      'Reservas y calendario': '/servicios#reservas',
+      'Blog (3 artículos iniciales)': '/servicios#blog'
     };
-    return mapa[nombre] || 'servicios.html';
+    return mapa[nombre] || '/servicios';
   }
 
   // Construye el HTML de un botón real (no solo un enlace de texto) para
@@ -1258,7 +1258,7 @@ document.addEventListener('DOMContentLoaded', function () {
     limpiarOpcionesActivas();
     var contenedor = document.createElement('div');
     contenedor.className = 'hojita-opciones';
-    contenedor.innerHTML = '<a href="contacto.html" class="hojita-opcion-btn" style="text-align:center; text-decoration:none;">Ir a Contacto →</a>';
+    contenedor.innerHTML = '<a href="/contacto" class="hojita-opcion-btn" style="text-align:center; text-decoration:none;">Ir a Contacto →</a>';
     conversacion.appendChild(contenedor);
     scrollAbajo();
   }
@@ -1281,107 +1281,107 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       claves: ['precio', 'precios', 'cuesta', 'cuanto vale', 'tarifa', 'costo'],
       respuesta: 'Todos nuestros precios están en colones, sin sorpresas. Por ejemplo: Sitio Web ' + formatoColones(100000) + ', Simple Page ' + formatoColones(30000) + ', Catálogo ' + formatoColones(40000) + ', Carrito WhatsApp desde ' + formatoColones(70000) + ', Tienda PayPal desde ' + formatoColones(150000) + ', Reservas ' + formatoColones(30000) + ', Blog ' + formatoColones(60000) + ' y Logo ' + formatoColones(20000) + '. La lista completa está en Precios y Productos.',
-      destino: { url: 'precios-y-productos.html', texto: 'Ver lista de precios →' }
+      destino: { url: '/precios-y-productos', texto: 'Ver lista de precios →' }
     },
     {
       claves: ['servicio', 'servicios', 'que ofrecen', 'que hacen', 'que tienen'],
       respuesta: 'Ofrecemos Sitio Web, Simple Page, Catálogo, Carrito WhatsApp, Tienda PayPal, Reservas y calendario, Blog y Logo. Puedes ver el detalle de cada uno en Servicios.',
-      destino: { url: 'servicios.html', texto: 'Ver todos los servicios →' }
+      destino: { url: '/servicios', texto: 'Ver todos los servicios →' }
     },
     {
       claves: ['carrito', 'pedido', 'pedidos'],
       respuesta: 'El Carrito WhatsApp permite que tus clientes armen su pedido en tu sitio y te llegue listo por WhatsApp. Básico ' + formatoColones(70000) + ' (hasta 10 productos) o Ampliado ' + formatoColones(120000) + ' (hasta 20 productos).',
-      destino: { url: 'servicios.html#carrito-whatsapp', texto: 'Ver Carrito WhatsApp →' }
+      destino: { url: '/servicios#carrito-whatsapp', texto: 'Ver Carrito WhatsApp →' }
     },
     {
       claves: ['tienda', 'paypal', 'pago en linea', 'vender en linea', 'cobrar en linea'],
       respuesta: 'La Tienda PayPal te permite vender en línea y cobrar de forma segura. El precio es desde ' + formatoColones(150000) + ', según la cantidad de productos y funciones que necesites. También ofrecemos integración con TiloPay, Shopify o la plataforma de tu preferencia.',
-      destino: { url: 'servicios.html#tienda-paypal', texto: 'Ver Tienda PayPal →' }
+      destino: { url: '/servicios#tienda-paypal', texto: 'Ver Tienda PayPal →' }
     },
     {
       claves: ['reserva', 'reservas', 'cita', 'citas', 'agendar', 'calendario'],
       respuesta: 'Reservas y calendario (' + formatoColones(30000) + ') conecta tu sitio a un Google Calendar real: cuando alguien agenda, ese horario se bloquea automáticamente, sin que se dupliquen citas.',
-      destino: { url: 'servicios.html#reservas', texto: 'Ver Reservas y calendario →' }
+      destino: { url: '/servicios#reservas', texto: 'Ver Reservas y calendario →' }
     },
     {
       claves: ['blog', 'articulo', 'articulos', 'noticias'],
       respuesta: 'El Blog (' + formatoColones(60000) + ') incluye 3 artículos iniciales, para compartir noticias, consejos y novedades de tu negocio.',
-      destino: { url: 'servicios.html#blog', texto: 'Ver Blog →' }
+      destino: { url: '/servicios#blog', texto: 'Ver Blog →' }
     },
     {
       claves: ['logo', 'marca', 'identidad visual'],
       respuesta: 'Podemos hacerte un Logo profesional para tu marca por ' + formatoColones(20000) + '.',
-      destino: { url: 'servicios.html#logo', texto: 'Ver Logo →' }
+      destino: { url: '/servicios#logo', texto: 'Ver Logo →' }
     },
     {
       claves: ['catalogo', 'catálogo', 'productos'],
       respuesta: 'El Catálogo (' + formatoColones(40000) + ') muestra hasta 10 de tus productos o servicios, con foto, descripción y precio.',
-      destino: { url: 'servicios.html#catalogo', texto: 'Ver Catálogo →' }
+      destino: { url: '/servicios#catalogo', texto: 'Ver Catálogo →' }
     },
     {
       claves: ['sitio web', 'pagina web', 'simple page', 'pagina simple', 'landing page'],
       respuesta: 'Tenemos 3 opciones de página: Landing Page (' + formatoColones(40000) + ') para algo puntual, Simple Page (' + formatoColones(30000) + ') para presentar tu negocio de forma sencilla, y el Sitio Web completo (' + formatoColones(100000) + ') con Inicio, Servicios y Contacto, más lo que tu proyecto necesite.',
-      destino: { url: 'servicios.html#sitio-web', texto: 'Ver Sitio Web →' }
+      destino: { url: '/servicios#sitio-web', texto: 'Ver Sitio Web →' }
     },
     {
       claves: ['como funciona', 'proceso', 'pasos', 'cuanto tarda', 'cuanto demora', 'tiempo de entrega'],
       respuesta: 'Trabajamos en 4 pasos: conocemos tu negocio, diseñamos la solución, la construimos paso a paso mostrándote avances, y probamos y publicamos. Puedes ver el detalle en Cómo Funciona.',
-      destino: { url: 'como-funciona.html', texto: 'Ver Cómo Funciona →' }
+      destino: { url: '/como-funciona', texto: 'Ver Cómo Funciona →' }
     },
     {
       claves: ['que recibo', 'manual', 'manuales', 'kit', 'administrar mi sitio'],
       respuesta: 'Con tu sitio recibes manuales y guías para administrarlo tú mismo, según las funciones que contrates — puedes verlo en Qué Recibirá. Si prefieres, también podemos encargarnos nosotros de la gestión.',
-      destino: { url: 'que-recibira.html', texto: 'Ver Qué Recibirá →' }
+      destino: { url: '/que-recibira', texto: 'Ver Qué Recibirá →' }
     },
     {
       claves: ['cambio', 'cambios', 'mantenimiento', 'arreglar', 'actualizar', 'por hora'],
       respuesta: 'No cobramos por hora. Los cambios puntuales se cobran por elemento, y si algo deja de funcionar bien preferimos reconstruirlo completo en vez de parchearlo — siempre te avisamos el costo antes de empezar. Los errores nuestros se corrigen sin costo.',
-      destino: { url: 'como-funciona.html', texto: 'Ver política de cambios →' }
+      destino: { url: '/como-funciona', texto: 'Ver política de cambios →' }
     },
     {
       claves: ['dominio', 'hosting', 'alojamiento'],
       respuesta: 'El dominio (extensión .site) y el hosting están incluidos sin costo el primer año. Después, el Alojamiento + mantenimiento técnico básico cuesta ' + formatoColones(20000) + ' por mes (' + formatoColones(216000) + ' al año, con descuento) — esto es distinto del Mantenimiento Mensual de ' + formatoColones(100000) + '. Si prefieres otra extensión de dominio, o un correo personalizado con Google Workspace, cada uno cuesta ' + formatoColones(30000) + ' por mes por cuenta.',
-      destino: { url: 'precios-y-productos.html', texto: 'Ver detalles →' }
+      destino: { url: '/precios-y-productos', texto: 'Ver detalles →' }
     },
     {
       claves: ['web marketing', 'seo', 'posicionamiento', 'google maps', 'google business', 'anuncio', 'anuncios', 'publicidad', 'google ads', 'facebook ads', 'pauta'],
       respuesta: 'En Web Marketing tenemos SEO básico + Ficha de Google Maps (' + formatoColones(40000) + '), estadísticas del sitio (' + formatoColones(20000) + '), anuncios en Google Ads o Facebook Ads (' + formatoColones(40000) + ' cada uno, más el presupuesto de la pauta que se paga aparte), y creación de página de Facebook o Instagram con una publicación inicial (' + formatoColones(40000) + ' cada una).',
-      destino: { url: 'servicios.html#web-marketing', texto: 'Ver Web Marketing →' }
+      destino: { url: '/servicios#web-marketing', texto: 'Ver Web Marketing →' }
     },
     {
       claves: ['redes sociales', 'facebook', 'instagram'],
       respuesta: 'Conectar tus redes sociales existentes a tu sitio ya está incluido, sin costo. Crear una página nueva, manejar contenido o hacer anuncios pagados es parte de Web Marketing.',
-      destino: { url: 'servicios.html#web-marketing', texto: 'Ver Web Marketing →' }
+      destino: { url: '/servicios#web-marketing', texto: 'Ver Web Marketing →' }
     },
     {
       claves: ['mantenimiento mensual', 'plan mensual', 'soporte mensual'],
       respuesta: 'El Mantenimiento Mensual (' + formatoColones(100000) + ' por mes) incluye SEO básico y ficha de Google Maps, estadísticas del sitio, hasta 2 cambios básicos al mes, revisión de que todo funcione bien, y atención prioritaria.',
-      destino: { url: 'servicios.html#mantenimiento-mensual', texto: 'Ver Mantenimiento Mensual →' }
+      destino: { url: '/servicios#mantenimiento-mensual', texto: 'Ver Mantenimiento Mensual →' }
     },
     {
       claves: ['sinpe', 'sinpe movil', 'como se paga', 'como pagan', 'diferencia entre paypal'],
       respuesta: 'Depende del servicio: en el Carrito WhatsApp, el pago se coordina directamente por WhatsApp, normalmente con SINPE Móvil. En la Tienda PayPal, el pago se procesa dentro del sitio, con tarjeta y siempre en dólares.',
-      destino: { url: 'como-funciona.html#pagos', texto: 'Ver cómo funcionan los pagos →' }
+      destino: { url: '/como-funciona#pagos', texto: 'Ver cómo funcionan los pagos →' }
     },
     {
       claves: ['chatbot', 'chatbots', 'asistente virtual', 'bot'],
       respuesta: 'Cada chatbot se configura a la medida de tu negocio: puede responder precios, horarios, ubicación, cómo pedir o agendar, y lo que tú le indiques. También se le pueden poner límites — por ejemplo, un chatbot de veterinaria puede tener prohibido dar diagnósticos.',
-      destino: { url: 'como-funciona.html', texto: 'Ver cómo funcionan los chatbots →' }
+      destino: { url: '/como-funciona', texto: 'Ver cómo funcionan los chatbots →' }
     },
     {
       claves: ['cuenta', 'cuentas', 'contraseña', 'contrasenas', 'clave', 'claves', 'acceso'],
       respuesta: 'Si necesitas una cuenta nueva (como PayPal o Google Calendar), la creamos para tu negocio y te entregamos las claves. Si ya tienes una cuenta, solo nos das acceso como administrador — nunca necesitamos tu contraseña.',
-      destino: { url: 'como-funciona.html', texto: 'Ver más sobre cuentas y accesos →' }
+      destino: { url: '/como-funciona', texto: 'Ver más sobre cuentas y accesos →' }
     },
     {
       claves: ['ejemplo', 'ejemplos', 'demo', 'demos', 'como queda', 'como se ve'],
       respuesta: 'Tenemos ejemplos de distintos tipos de negocio en la sección Ejemplos: ferretería, veterinaria, servicio express, panadería, tienda de ropa y bufete de abogados.',
-      destino: { url: 'ejemplos.html', texto: 'Ver Ejemplos →' }
+      destino: { url: '/ejemplos', texto: 'Ver Ejemplos →' }
     },
     {
       claves: ['contacto', 'whatsapp', 'correo', 'email', 'telefono', 'hablar con'],
       respuesta: 'Puedes escribirnos por WhatsApp al +506 7221-2372, al correo 506webartesanal@gmail.com, o desde la página de Contacto.',
-      destino: { url: 'contacto.html', texto: 'Ir a Contacto →' }
+      destino: { url: '/contacto', texto: 'Ir a Contacto →' }
     }
   ];
 
